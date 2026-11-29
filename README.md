@@ -21,6 +21,18 @@ Features:
 Permissions are indexed with the content, so a search only ever matches what the
 person running it can access.
 
+Team folders (groupfolders) are indexed once `files_fulltextsearch` is told to:
+
+```sh
+sudo -u www-data php occ config:app:set files_fulltextsearch files_group_folders \
+    --value=true --type=boolean
+sudo -u www-data php occ fulltextsearch:index
+```
+
+Their files are indexed for every group of the folder; advanced permissions are applied
+when results are returned, so a user denied a subfolder never sees its files, but the
+result total still counts them.
+
 ## Installation
 
 ### Prerequisites
